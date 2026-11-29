@@ -16,6 +16,7 @@ public class WindowClientFactory extends WindowFactory {
     private final CategoryApi categoryApi;
     private final UserApi userApi;
     private final AuthApi authApi;
+    private final PurchaseApi purchaseApi;
 
     @Override
     public Role role() {
@@ -24,7 +25,7 @@ public class WindowClientFactory extends WindowFactory {
 
     @Override
     public WindowUser createWindow(Runnable r) {
-        return new WindowClient(r, productApi, categoryApi, cartApi, userApi, authApi);
+        return new WindowClient(r, productApi, categoryApi, cartApi,
+                userApi, authApi, purchaseApi);
     }
-    
 }

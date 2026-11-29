@@ -1,11 +1,8 @@
 package com.proyecto.ventas_online.infrastructure.mappers;
 
-import com.proyecto.ventas_online.infrastructure.dto.purchase.CheckoutResponse;
+import com.proyecto.ventas_online.infrastructure.dto.purchase.*;
 import com.proyecto.ventas_online.domain.model.Purchase;
 import com.proyecto.ventas_online.domain.model.PurchaseItem;
-import com.proyecto.ventas_online.infrastructure.dto.purchase.CheckoutResultResponse;
-import com.proyecto.ventas_online.infrastructure.dto.purchase.PurchaseItemResponse;
-import com.proyecto.ventas_online.infrastructure.dto.purchase.PurchaseResponse;
 import com.proyecto.ventas_online.infrastructure.model.PurchaseEntity;
 import com.proyecto.ventas_online.infrastructure.model.PurchaseItemEntity;
 import org.springframework.stereotype.Component;
@@ -77,6 +74,10 @@ public class PurchaseMapper {
 
     public CheckoutResultResponse toResponse(CheckoutResponse checkout) {
         return new CheckoutResultResponse(toResponse(checkout.purchase()), checkout.approvalUrl());
+    }
+
+    public SaleResponse toSaleResponse(Purchase purchase) {
+        return new SaleResponse(purchase.getIdClient(), toResponse(purchase));
     }
 
     private PurchaseItemResponse toItemResponse(PurchaseItem item) {

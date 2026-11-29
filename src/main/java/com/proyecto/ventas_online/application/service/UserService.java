@@ -3,7 +3,9 @@ package com.proyecto.ventas_online.application.service;
 import com.proyecto.ventas_online.application.ports.in.user.*;
 import com.proyecto.ventas_online.application.ports.out.CartRepositoryPort;
 import com.proyecto.ventas_online.application.ports.out.PasswordHasher;
+import com.proyecto.ventas_online.application.ports.out.SessionContext;
 import com.proyecto.ventas_online.application.ports.out.UserRepositoryPort;
+import com.proyecto.ventas_online.domain.exception.auth.InvalidCredentialsException;
 import com.proyecto.ventas_online.domain.exception.cart.CartNotFoundException;
 import com.proyecto.ventas_online.domain.exception.user.DuplicateUserEmailException;
 import com.proyecto.ventas_online.domain.exception.user.UserNotFoundException;
@@ -28,6 +30,7 @@ public class UserService implements
 
     private final UserRepositoryPort userRepository;
     private final PasswordHasher passwordHasher;
+    private final SessionContext sessionContext;
 
     @Override
     public User createUser(CreateUserCommand command) {
@@ -66,6 +69,17 @@ public class UserService implements
 
     @Override
     public User updateUser(UpdateUserCommand command) {
+        boolean changesPassword = command.rawPassword() != null && !command.rawPassword().isBlank();
+
+        if (changesPassword){
+            User actor = userRepository.findUserById(sessionContext.getCurrentUserId())
+                    .orElseThrow(UserNotFoundException::new);
+            if (command.currentPassword() == null
+                    || !passwordHasher.matches(command.currentPassword(), actor.getPasswordHash())) {
+                throw new InvalidCredentialsException();
+            }
+        }
+
         User existing = userRepository.findUserById(command.id())
                 .orElseThrow(UserNotFoundException::new);
 

@@ -50,17 +50,18 @@ public class ProductService implements
         if (repositoryCategory.findCategoryById(productToUpdate.getIdCategory()).isEmpty()){
             throw new CategoryNotFoundException(productToUpdate.getIdCategory());
         }
-        Product updated = repositoryProduct.updateProduct(productToUpdate);
         Product productInMemory = repositoryProduct.findProductById(productToUpdate.getId())
                 .orElseThrow(() -> new ProductNotFoundException(productToUpdate.getId()));
+        Product updated = repositoryProduct.updateProduct(productToUpdate);
 
         if (productInMemory.getPrice().compareTo(productToUpdate.getPrice()) != 0){
+            System.out.println("Pasa por aqui pero le da igual");
             eventPublisher.publish(new ProductUpdatePriceEvent(
                     productToUpdate.getId(),
                     productToUpdate.getPrice(),
                     productToUpdate.getStock()));
         }
-
+        System.out.println("No pasa");
         return updated;
     }
 

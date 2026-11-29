@@ -3,6 +3,7 @@ package com.proyecto.ventas_online.infrastructure.mappers;
 import com.proyecto.ventas_online.domain.model.Category;
 import com.proyecto.ventas_online.infrastructure.dto.category.CategoryResponse;
 import com.proyecto.ventas_online.infrastructure.dto.category.CreateCategoryRequest;
+import com.proyecto.ventas_online.infrastructure.dto.category.UpdateCategoryRequest;
 import com.proyecto.ventas_online.infrastructure.model.CategoryEntity;
 import org.springframework.stereotype.Component;
 
@@ -39,5 +40,12 @@ public class CategoryMapper {
                 category.getId(),
                 category.getName()
         );
+    }
+
+    public Category toExistingDomain(UpdateCategoryRequest request){
+        return new Category.CategoryBuild()
+                .id(request.id())
+                .name(request.name())
+                .buildExisting();
     }
 }

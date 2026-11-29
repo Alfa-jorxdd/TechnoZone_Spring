@@ -1,7 +1,6 @@
 package com.proyecto.ventas_online.application.service;
 
-import com.proyecto.ventas_online.application.ports.in.payment.PaymentInput;
-import com.proyecto.ventas_online.application.ports.in.payment.PaymentStatusUseCase;
+import com.proyecto.ventas_online.application.ports.out.payment.input.PaymentInput;
 import com.proyecto.ventas_online.application.ports.in.purchase.*;
 import com.proyecto.ventas_online.application.ports.out.CartRepositoryPort;
 import com.proyecto.ventas_online.application.ports.out.ProductRepositoryPort;
@@ -9,8 +8,8 @@ import com.proyecto.ventas_online.application.ports.out.SessionContext;
 import com.proyecto.ventas_online.application.ports.out.PurchaseRepositoryPort;
 import com.proyecto.ventas_online.application.ports.out.payment.PaymentResponse;
 import com.proyecto.ventas_online.application.service.payment.PaymentGatewayRegistry;
-import com.proyecto.ventas_online.application.service.payment.state.PurchaseContext;
-import com.proyecto.ventas_online.application.service.payment.state.PurchaseContextFactory;
+import com.proyecto.ventas_online.application.service.payment.state.context.PurchaseContext;
+import com.proyecto.ventas_online.application.service.payment.state.context.PurchaseContextFactory;
 import com.proyecto.ventas_online.domain.exception.purchase.PurchaseNotPendingException;
 import com.proyecto.ventas_online.infrastructure.dto.purchase.CheckoutResponse;
 import com.proyecto.ventas_online.domain.exception.cart.CartNotFoundException;
@@ -18,12 +17,9 @@ import com.proyecto.ventas_online.domain.exception.product.InsufficientStockExce
 import com.proyecto.ventas_online.domain.exception.product.ProductNotFoundException;
 import com.proyecto.ventas_online.domain.exception.purchase.PurchaseNotFoundException;
 import com.proyecto.ventas_online.domain.model.*;
-import com.proyecto.ventas_online.infrastructure.dto.purchase.CheckoutResultResponse;
 import lombok.RequiredArgsConstructor;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 
 @RequiredArgsConstructor
@@ -32,7 +28,8 @@ public class PurchaseService implements
         GetPurchaseUseCase,
         GetPurchaseHistoryUseCase,
         ConfirmPurchaseUseCase,
-        CancelPurchaseUseCase{
+        CancelPurchaseUseCase,
+        GetAllPurchaseUseCase{
 
     private final PurchaseRepositoryPort purchaseRepositoryPort;
     private final CartRepositoryPort cartRepositoryPort;
@@ -81,6 +78,11 @@ public class PurchaseService implements
     @Override
     public Purchase getById(UUID purchaseId) {
         return getOwnedById(purchaseId);
+    }
+
+    @Override
+    public List<Purchase> getAll() {
+        return purchaseRepositoryPort.findAll();
     }
 
     private List<PurchaseItem> buildItems(Cart cart){

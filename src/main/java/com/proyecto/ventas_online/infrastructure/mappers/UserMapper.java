@@ -21,7 +21,7 @@ public class UserMapper {
 
     public UpdateUserCommand toCommand(UpdateUserRequest request) {
         return new UpdateUserCommand(request.id(), request.name(), request.lastname(),
-                request.email(), request.password(), request.role());
+                request.email(), request.password(),request.currentPassword(), request.role());
     }
 
     public UserResponse toResponse(User user) {

@@ -11,4 +11,5 @@ public interface PurchaseRepositoryPort {
     Optional<Purchase> findById(UUID idPurchase);
     Optional<Purchase> findByTransactionId(String transactionId);
     List<Purchase> findByClientId(UUID idClient);
+    List<Purchase> findAll();
 }

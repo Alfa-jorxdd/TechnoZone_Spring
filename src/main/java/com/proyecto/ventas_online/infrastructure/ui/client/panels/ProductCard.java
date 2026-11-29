@@ -20,14 +20,13 @@ public class ProductCard extends JPanel {
         setLayout(new BorderLayout(0, 8));
         setPreferredSize(new Dimension(200, 290));
         setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(220, 220, 220)),
+                BorderFactory.createLineBorder(UIManager.getColor("Component.borderColor")),
                 BorderFactory.createEmptyBorder(10, 10, 10, 10)));
-        setBackground(Color.WHITE);
 
         JLabel image = new JLabel(loadImage(product.imagePath()), SwingConstants.CENTER);
         JLabel name = new JLabel(product.name());
         JLabel price = new JLabel(String.format("S/ %,.2f", product.price()));
-        price.setFont(price.getFont().deriveFont(Font.BOLD, 16f));
+        price.putClientProperty("FlatLaf.styleClass", "h4");
 
         JButton add = new JButton("Agregar al carrito");
         add.setEnabled(product.stock() > 0);

@@ -27,9 +27,21 @@ public class InMemoryCategoryRepository implements CategoryRepositoryPort {
 
     @Override
     public Category saveCategory(Category category) {
-        CategoryEntity entityBySave = categoryMapper.toEntity(category);
-        repositoryCategory.put(entityBySave.getId(), entityBySave);
-        return categoryMapper.toDomain(entityBySave);
+        CategoryEntity entityToSaved = categoryMapper.toEntity(category);
+        repositoryCategory.put(entityToSaved.getId(), entityToSaved);
+        return categoryMapper.toDomain(entityToSaved);
+    }
+
+    @Override
+    public Category updateCategory(Category category) {
+        CategoryEntity entityToUpdated = categoryMapper.toEntity(category);
+        repositoryCategory.put(entityToUpdated.getId(), entityToUpdated);
+        return categoryMapper.toDomain(entityToUpdated);
+    }
+
+    @Override
+    public void deleteCategory(UUID id) {
+        repositoryCategory.remove(id);
     }
 
     @Override

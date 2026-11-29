@@ -1,5 +1,6 @@
 package com.proyecto.ventas_online.application.service.payment.state;
 
+import com.proyecto.ventas_online.application.service.payment.state.context.PurchaseContext;
 import com.proyecto.ventas_online.domain.model.PaymentStatus;
 import com.proyecto.ventas_online.infrastructure.adapter.out.payment.paypal.exception.PaymentFailedException;
 

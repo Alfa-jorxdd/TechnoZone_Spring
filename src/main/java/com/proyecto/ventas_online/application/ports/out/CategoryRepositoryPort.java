@@ -9,5 +9,7 @@ import java.util.UUID;
 public interface CategoryRepositoryPort {
     Optional<Category> findCategoryById(UUID idCategory);
     Category saveCategory(Category category);
+    Category updateCategory(Category category);
+    void deleteCategory(UUID id);
     List<Category> getAll();
 }

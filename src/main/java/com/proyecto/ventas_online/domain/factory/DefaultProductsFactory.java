@@ -62,8 +62,5 @@ public final class DefaultProductsFactory {
                 .imagePath("/images_small" + "/" + image)
                 .stock(stock)
                 .buildNew();
-        /*return new Product(name, description, new BigDecimal(price),
-                categoryId, "/images_small" +
-                "/" + image, stock);*/
     }
 }

@@ -1,8 +1,9 @@
-package com.proyecto.ventas_online.application.service.payment.state;
+package com.proyecto.ventas_online.application.service.payment.state.context;
 
 import com.proyecto.ventas_online.application.ports.out.CartRepositoryPort;
 import com.proyecto.ventas_online.application.ports.out.ProductRepositoryPort;
 import com.proyecto.ventas_online.application.ports.out.PurchaseRepositoryPort;
+import com.proyecto.ventas_online.application.service.payment.state.*;
 import com.proyecto.ventas_online.domain.model.Purchase;
 import lombok.RequiredArgsConstructor;
 

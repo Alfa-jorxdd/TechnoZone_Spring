@@ -4,6 +4,7 @@ import com.proyecto.ventas_online.infrastructure.adapter.in.controllers.api.Cate
 import com.proyecto.ventas_online.infrastructure.adapter.in.controllers.proxy.helper.AccessGuard;
 import com.proyecto.ventas_online.infrastructure.dto.category.CategoryResponse;
 import com.proyecto.ventas_online.infrastructure.dto.category.CreateCategoryRequest;
+import com.proyecto.ventas_online.infrastructure.dto.category.UpdateCategoryRequest;
 import lombok.RequiredArgsConstructor;
 
 import java.util.List;
@@ -28,5 +29,17 @@ public class CategoryApiProxy implements CategoryApi {
     @Override
     public List<CategoryResponse> findAll() {
         return real.findAll();
+    }
+
+    @Override
+    public CategoryResponse update(UpdateCategoryRequest request) {
+        accessGuard.requireAdmin();
+        return real.update(request);
+    }
+
+    @Override
+    public void delete(UUID id) {
+        accessGuard.requireAdmin();
+        real.delete(id);
     }
 }

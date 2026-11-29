@@ -1,6 +1,6 @@
 package com.proyecto.ventas_online.application.service.payment;
 
-import com.proyecto.ventas_online.application.ports.in.payment.PaymentInput;
+import com.proyecto.ventas_online.application.ports.out.payment.input.PaymentInput;
 import com.proyecto.ventas_online.application.ports.out.payment.PaymentConfirmationPort;
 import com.proyecto.ventas_online.application.ports.out.payment.PaymentGatewayPort;
 import com.proyecto.ventas_online.application.ports.out.payment.PaymentRequest;

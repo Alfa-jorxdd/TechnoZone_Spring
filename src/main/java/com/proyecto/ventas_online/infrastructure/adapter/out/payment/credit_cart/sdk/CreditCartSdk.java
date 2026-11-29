@@ -11,10 +11,10 @@ import java.util.concurrent.ThreadLocalRandom;
 @Component
 public class CreditCartSdk {
     public String pay(String bankAccount, String dni, BigDecimal amount){
-        if (!bankAccount.contains("^[0-9]{10}$")){
+        if (!bankAccount.matches("^[0-9]{10}$")){
             throw new InvalidFormatBankAccountException(bankAccount);
         }
-        if (!dni.contains("^[0-9]{8}$")){
+        if (!dni.matches("^[0-9]{8}$")){
             throw new InvalidFormatDNIException(dni);
         }
         if (amount.signum() == -1 || amount.signum() == 0){
@@ -24,6 +24,6 @@ public class CreditCartSdk {
     }
 
     private String generarTransaccion(){
-        return String.valueOf(ThreadLocalRandom.current().nextInt(1,999) + 9000);
+        return String.valueOf(ThreadLocalRandom.current().nextInt(1,9999999) + 90000000);
     }
 }

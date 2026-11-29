@@ -45,4 +45,12 @@ public class InMemoryPurchaseRepository implements PurchaseRepositoryPort {
                 .toList();
     }
 
+    @Override
+    public List<Purchase> findAll() {
+        return purchases.values().stream()
+                .map(mapper::toDomain)
+                .sorted(Comparator.comparing(Purchase::getCreatedAt).reversed())
+                .toList();
+    }
+
 }

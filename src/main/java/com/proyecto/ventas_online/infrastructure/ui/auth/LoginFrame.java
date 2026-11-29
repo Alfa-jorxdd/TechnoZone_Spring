@@ -10,7 +10,8 @@ import com.proyecto.ventas_online.infrastructure.ui.session.SessionRouter;
 import jakarta.validation.ConstraintViolationException;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import javax.swing.JOptionPane;
+import javax.swing.*;
+
 import org.springframework.stereotype.Component;
 
 @Component
@@ -29,6 +30,14 @@ public class LoginFrame extends javax.swing.JFrame {
         this.categoryApi = categoryApi;
         this.sessionRouter = sessionRouter;
         initComponents();
+
+        System.out.println(
+                UIManager.getLookAndFeel().getName()
+        );
+
+        System.out.println(
+                UIManager.get("Button.arc")
+        );
         
         setTitle("Ventas Online - Ingresar");
         setLocationRelativeTo(null);
@@ -61,8 +70,7 @@ public class LoginFrame extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-
-        jPanel1.setBackground(new java.awt.Color(0, 51, 255));
+        setResizable(false);
 
         jLabel1.setFont(new java.awt.Font("sansserif", 0, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
@@ -182,13 +190,12 @@ public class LoginFrame extends javax.swing.JFrame {
                     new String(passwordField.getPassword())
             );
             UserResponse response = authApi.login(request);
-            JOptionPane.showMessageDialog(this, "¡Bienvenido " + response.name() + response.lastname() + "!",
+            JOptionPane.showMessageDialog(this, "¡Bienvenido " + response.name() + " " + response.lastname() + "!",
                     "Ingreso exitoso", JOptionPane.WARNING_MESSAGE);
 
             sessionRouter.routeToDashboard();
             clearFields();
         } catch (DomainException | ConstraintViolationException e) {
-            System.out.println(e);
             JOptionPane.showMessageDialog(this, e.getMessage(),
                     "No se pudo ingresar", JOptionPane.WARNING_MESSAGE);
         }

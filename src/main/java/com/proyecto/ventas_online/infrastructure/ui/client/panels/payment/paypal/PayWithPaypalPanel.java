@@ -1,9 +1,22 @@
-package com.proyecto.ventas_online.infrastructure.ui.client.panels.payment;
+package com.proyecto.ventas_online.infrastructure.ui.client.panels.payment.paypal;
 
-public class PayWithPaypalPanel extends javax.swing.JPanel {
+import com.proyecto.ventas_online.infrastructure.ui.client.panels.payment.paypal.PayWithPaypalConfirmDialog;
+import com.proyecto.ventas_online.domain.exception.DomainException;
+import com.proyecto.ventas_online.infrastructure.adapter.in.controllers.api.PurchaseApi;
+import com.proyecto.ventas_online.infrastructure.adapter.out.payment.paypal.dto.PayPalInput;
+import com.proyecto.ventas_online.infrastructure.dto.purchase.CheckoutResultResponse;
+import com.proyecto.ventas_online.infrastructure.ui.client.panels.payment.Payable;
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
 
-    public PayWithPaypalPanel() {
+public class PayWithPaypalPanel extends javax.swing.JPanel implements Payable{
+    private final PurchaseApi purchaseApi;
+
+    private PayWithPaypalConfirmDialog confirmPanel;
+    
+    public PayWithPaypalPanel(PurchaseApi purchaseApi) {
         initComponents();
+        this.purchaseApi = purchaseApi;
     }
 
     @SuppressWarnings("unchecked")
@@ -21,8 +34,6 @@ public class PayWithPaypalPanel extends javax.swing.JPanel {
         jLabel2.setText("jLabel2");
 
         jPasswordField1.setText("jPasswordField1");
-
-        txtEmal.addActionListener(this::txtEmalActionPerformed);
 
         checkPay.setText("Aceptar Términos y Condiciones");
 
@@ -62,12 +73,14 @@ public class PayWithPaypalPanel extends javax.swing.JPanel {
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
-
-    private void txtEmalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEmalActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtEmalActionPerformed
-
-
+    
+    private boolean showConfirmPanel(CheckoutResultResponse response){
+        this.confirmPanel = new PayWithPaypalConfirmDialog(SwingUtilities.getWindowAncestor(this), true, purchaseApi, response);
+        this.confirmPanel.setVisible(true);
+        
+        return confirmPanel.isPaymentCompleted();
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JRadioButton checkPay;
     private javax.swing.JLabel jLabel1;
@@ -77,4 +90,30 @@ public class PayWithPaypalPanel extends javax.swing.JPanel {
     private javax.swing.JTextField txtEmal;
     private javax.swing.JPasswordField txtPswd;
     // End of variables declaration//GEN-END:variables
+
+    @Override
+    public boolean pay() {
+        try{
+            PayPalInput input = new PayPalInput();
+            CheckoutResultResponse response = purchaseApi.checkout(input);
+            return showConfirmPanel(response);
+           
+        } catch(DomainException e){
+            JOptionPane.showMessageDialog(this, e.getMessage(),
+                    "Pago fallido", JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
+    }
+    
+    @Override
+    public boolean validateFields(){
+        if (new String(txtPswd.getPassword()).isBlank() &&
+                txtEmal.getText().isEmpty() &&
+                !checkPay.isSelected()){
+            JOptionPane.showMessageDialog(this, "Por favor, completa los campos correctamente",
+                    "Campos no validos", JOptionPane.WARNING_MESSAGE);
+            return false;
+        }
+        return true;
+    }
 }

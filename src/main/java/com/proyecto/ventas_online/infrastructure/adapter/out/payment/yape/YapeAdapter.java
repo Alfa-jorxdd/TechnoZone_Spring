@@ -1,6 +1,6 @@
 package com.proyecto.ventas_online.infrastructure.adapter.out.payment.yape;
 
-import com.proyecto.ventas_online.application.ports.in.payment.PaymentInput;
+import com.proyecto.ventas_online.application.ports.out.payment.input.PaymentInput;
 import com.proyecto.ventas_online.application.ports.out.payment.PaymentGatewayPort;
 import com.proyecto.ventas_online.domain.model.PaymentMethod;
 import com.proyecto.ventas_online.domain.model.PaymentStatus;
@@ -8,6 +8,7 @@ import com.proyecto.ventas_online.infrastructure.adapter.out.payment.yape.dto.Ya
 import com.proyecto.ventas_online.infrastructure.adapter.out.payment.yape.dto.YapeRequest;
 import com.proyecto.ventas_online.infrastructure.adapter.out.payment.yape.dto.YapeResponse;
 import com.proyecto.ventas_online.infrastructure.adapter.out.payment.yape.sdk.YapeSdk;
+import com.proyecto.ventas_online.infrastructure.adapter.out.payment.yape.sdk.exeptions.YapeExeption;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -34,11 +35,12 @@ public class YapeAdapter implements PaymentGatewayPort<YapeRequest, YapeResponse
 
     @Override
     public YapeResponse charge(YapeRequest request) {
+
         String transactionId = yapeSdk.yapear(request.numero(), request.amount());
         return new YapeResponse(
                 PaymentStatus.COMPLETED,
-                transactionId,
-                "Yapeado " + request.amount() + " to phone number '" + request.numero() + "'"
-        );
+                    transactionId,
+                    "Yapeado " + request.amount() + " to phone number '" + request.numero() + "'"
+            );
     }
 }

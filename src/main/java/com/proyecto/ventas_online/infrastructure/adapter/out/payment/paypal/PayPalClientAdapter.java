@@ -4,7 +4,7 @@ import com.paypal.sdk.PaypalServerSdkClient;
 import com.paypal.sdk.controllers.OrdersController;
 import com.paypal.sdk.exceptions.ApiException;
 import com.paypal.sdk.models.*;
-import com.proyecto.ventas_online.application.ports.in.payment.PaymentInput;
+import com.proyecto.ventas_online.application.ports.out.payment.input.PaymentInput;
 import com.proyecto.ventas_online.application.ports.out.payment.PaymentConfirmationPort;
 import com.proyecto.ventas_online.application.ports.out.payment.PaymentGatewayPort;
 import com.proyecto.ventas_online.domain.model.PaymentMethod;

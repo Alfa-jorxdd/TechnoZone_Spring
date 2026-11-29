@@ -6,11 +6,12 @@ import com.proyecto.ventas_online.application.ports.out.payment.PaymentConfirmat
 import com.proyecto.ventas_online.application.ports.out.payment.PaymentGatewayPort;
 import com.proyecto.ventas_online.application.service.*;
 import com.proyecto.ventas_online.application.service.payment.PaymentGatewayRegistry;
-import com.proyecto.ventas_online.application.service.payment.state.PurchaseContextFactory;
+import com.proyecto.ventas_online.application.service.payment.state.context.PurchaseContextFactory;
 import com.proyecto.ventas_online.domain.factory.DefaultCategoryFactory;
 import com.proyecto.ventas_online.domain.factory.DefaultProductsFactory;
 import com.proyecto.ventas_online.domain.factory.DefaultUserFactory;
 import com.proyecto.ventas_online.domain.model.Category;
+import com.proyecto.ventas_online.domain.model.Session;
 import com.proyecto.ventas_online.infrastructure.adapter.out.event.EventBus;
 import com.proyecto.ventas_online.infrastructure.adapter.out.session.InMemorySessionContext;
 import com.proyecto.ventas_online.infrastructure.mappers.ProductMapper;
@@ -50,8 +51,9 @@ public class ServiceConfiguration {
 
     @Bean
     public UserService userService(UserRepositoryPort repositoryPort,
-                                   PasswordHasher passwordHasher){
-        return new UserService(repositoryPort, passwordHasher);
+                                   PasswordHasher passwordHasher,
+                                   SessionContext sessionContext){
+        return new UserService(repositoryPort, passwordHasher, sessionContext);
     }
 
     @Bean
@@ -64,8 +66,12 @@ public class ServiceConfiguration {
     }
 
     @Bean
-    public CategoryService categoryService(CategoryRepositoryPort categoryRepositoryPort){
-        return new CategoryService(categoryRepositoryPort);
+    public CategoryService categoryService(
+            CategoryRepositoryPort categoryRepositoryPort,
+            ProductRepositoryPort productRepositoryPort){
+        return new CategoryService(
+                categoryRepositoryPort,
+                productRepositoryPort);
     }
 
     @Bean

@@ -65,7 +65,7 @@ public class RegisterFrame extends javax.swing.JFrame {
             close();
             this.dispose();
         } catch (DomainException | ConstraintViolationException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(),
+            JOptionPane.showMessageDialog(this, "Por favor, llene correctamente los campos",
                     "No se pudo registrar", JOptionPane.WARNING_MESSAGE);
         }
     }
@@ -95,8 +95,6 @@ public class RegisterFrame extends javax.swing.JFrame {
                 formWindowClosing(evt);
             }
         });
-
-        bg.setBackground(new java.awt.Color(0, 102, 255));
 
         jLabel1.setFont(new java.awt.Font("sansserif", 1, 24)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));

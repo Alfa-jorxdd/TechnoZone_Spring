@@ -14,15 +14,11 @@ public class YapeSdk {
     private String transactionId;
 
     public String yapear(String phoneNumber, BigDecimal amount){
-        if (!phoneNumber.contains("^9[0-9]{8}$")){
+        if (!phoneNumber.matches("^9[0-9]{8}$")){
             throw new InvalidFormatNumberPhoneException(phoneNumber);
         }
         if (amount.signum() == -1 || amount.signum() == 0){
             throw new InvalidAmountExeption(amount);
-        }
-        BigDecimal maxAmount = new BigDecimal("1000");
-        if (amount.compareTo(maxAmount) > 0){
-            throw new MaxAmountException();
         }
 
         this.transactionId = generarTransaccion();
@@ -30,6 +26,6 @@ public class YapeSdk {
     }
 
     private String generarTransaccion(){
-        return String.valueOf(ThreadLocalRandom.current().nextInt(1,999) + 7000);
+        return String.valueOf(ThreadLocalRandom.current().nextInt(1,9999999) + 70000000);
     }
 }

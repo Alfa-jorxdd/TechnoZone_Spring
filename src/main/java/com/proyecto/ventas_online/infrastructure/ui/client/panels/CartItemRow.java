@@ -26,7 +26,6 @@ public class CartItemRow extends JPanel {
                          Consumer<UUID> onDelete) {
 
         setLayout(new BorderLayout(12, 0));
-        setBackground(Color.WHITE);
         setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createMatteBorder(0, 0, 1, 0, new Color(230, 230, 230)),
                 BorderFactory.createEmptyBorder(10, 10, 10, 10)));
@@ -41,10 +40,10 @@ public class CartItemRow extends JPanel {
 
         String name = product != null ? product.name() : "Producto no disponible";
         JLabel nameLabel = new JLabel(name);
-        nameLabel.setFont(nameLabel.getFont().deriveFont(Font.BOLD, 14f));
+        nameLabel.putClientProperty("FlatLaf.styleClass", "h4");
         JLabel unitLabel = new JLabel(String.format("Precio: S/ %,.2f", response.unitPrice()));
         JLabel subtotalLabel = new JLabel(String.format("Subtotal: S/ %,.2f", response.subtotal()));
-        subtotalLabel.setFont(subtotalLabel.getFont().deriveFont(Font.BOLD));
+        subtotalLabel.putClientProperty("FlatLaf.styleClass", "semibold");
 
         JPanel info = new JPanel(new GridLayout(0, 1, 0, 4));
         info.setOpaque(false);

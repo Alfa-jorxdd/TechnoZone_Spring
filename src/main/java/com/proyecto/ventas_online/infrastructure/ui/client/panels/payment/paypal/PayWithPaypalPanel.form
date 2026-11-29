@@ -65,9 +65,6 @@
   </Layout>
   <SubComponents>
     <Component class="javax.swing.JTextField" name="txtEmal">
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtEmalActionPerformed"/>
-      </Events>
     </Component>
     <Component class="javax.swing.JRadioButton" name="checkPay">
       <Properties>

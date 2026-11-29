@@ -9,6 +9,7 @@ public record UpdateUserCommand(
         String name,
         String lastname,
         String email,
-        String rawPassword, // puede ser null
+        String rawPassword,
+        String currentPassword,// puede ser null
         Role role
 ) {}

@@ -1,12 +1,11 @@
 package com.proyecto.ventas_online.infrastructure.adapter.in.controllers;
 
-import com.proyecto.ventas_online.application.ports.in.category.CreateCategoryUseCase;
-import com.proyecto.ventas_online.application.ports.in.category.GetAllCategoryUseCase;
-import com.proyecto.ventas_online.application.ports.in.category.GetCategoryUseCase;
+import com.proyecto.ventas_online.application.ports.in.category.*;
 import com.proyecto.ventas_online.domain.model.Category;
 import com.proyecto.ventas_online.infrastructure.adapter.in.controllers.api.CategoryApi;
 import com.proyecto.ventas_online.infrastructure.dto.category.CategoryResponse;
 import com.proyecto.ventas_online.infrastructure.dto.category.CreateCategoryRequest;
+import com.proyecto.ventas_online.infrastructure.dto.category.UpdateCategoryRequest;
 import com.proyecto.ventas_online.infrastructure.mappers.CategoryMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -23,6 +22,8 @@ public class CategoryController implements CategoryApi {
     private final CreateCategoryUseCase createCategoryUseCase;
     private final GetAllCategoryUseCase getAllCategoryUseCase;
     private final GetCategoryUseCase getCategoryUseCase;
+    private final UpdateCategoryUseCase updateCategoryUseCase;
+    private final DeleteCategoryUseCase deleteCategoryUseCase;
 
     private final CategoryMapper categoryMapper;
 
@@ -43,5 +44,16 @@ public class CategoryController implements CategoryApi {
     public List<CategoryResponse> findAll() {
         return getAllCategoryUseCase.getAllCategory().stream()
                 .map(categoryMapper::toResponse).toList();
+    }
+
+    @Override
+    public CategoryResponse update(UpdateCategoryRequest request) {
+        return categoryMapper.toResponse(
+                updateCategoryUseCase.updateCategory(categoryMapper.toExistingDomain(request)));
+    }
+
+    @Override
+    public void delete(UUID id) {
+        deleteCategoryUseCase.deleteCategory(id);
     }
 }

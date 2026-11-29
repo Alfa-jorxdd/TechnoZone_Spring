@@ -1,10 +1,11 @@
 package com.proyecto.ventas_online.infrastructure.adapter.in.controllers;
 
-import com.proyecto.ventas_online.application.ports.in.payment.PaymentInput;
+import com.proyecto.ventas_online.application.ports.out.payment.input.PaymentInput;
 import com.proyecto.ventas_online.application.ports.in.purchase.*;
 import com.proyecto.ventas_online.infrastructure.adapter.in.controllers.api.PurchaseApi;
 import com.proyecto.ventas_online.infrastructure.dto.purchase.CheckoutResultResponse;
 import com.proyecto.ventas_online.infrastructure.dto.purchase.PurchaseResponse;
+import com.proyecto.ventas_online.infrastructure.dto.purchase.SaleResponse;
 import com.proyecto.ventas_online.infrastructure.mappers.PurchaseMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -22,6 +23,7 @@ public class PurchaseController implements PurchaseApi {
     private final GetPurchaseUseCase getPurchaseUseCase;
     private final GetPurchaseHistoryUseCase getPurchaseHistoryUseCase;
     private final CancelPurchaseUseCase cancelPurchaseUseCase;
+    private final GetAllPurchaseUseCase getAllPurchaseUseCase;
     private final PurchaseMapper mapper;
 
     @Override
@@ -51,5 +53,10 @@ public class PurchaseController implements PurchaseApi {
     @Override
     public List<PurchaseResponse> getHistory() {
         return mapper.toResponse(getPurchaseHistoryUseCase.getHistory());
+    }
+
+    @Override
+    public List<SaleResponse> findAll() {
+        return getAllPurchaseUseCase.getAll().stream().map(mapper::toSaleResponse).toList();
     }
 }

@@ -1,8 +1,9 @@
-package com.proyecto.ventas_online.application.service.payment.state;
+package com.proyecto.ventas_online.application.service.payment.state.context;
 
 import com.proyecto.ventas_online.application.ports.out.CartRepositoryPort;
 import com.proyecto.ventas_online.application.ports.out.ProductRepositoryPort;
 import com.proyecto.ventas_online.application.ports.out.PurchaseRepositoryPort;
+import com.proyecto.ventas_online.application.service.payment.state.PurchaseState;
 import com.proyecto.ventas_online.domain.exception.cart.CartNotFoundException;
 import com.proyecto.ventas_online.domain.exception.product.InsufficientStockException;
 import com.proyecto.ventas_online.domain.exception.product.ProductNotFoundException;
@@ -34,18 +35,26 @@ public class PurchaseContext {
         this.cartRepository = cartRepository;
     }
 
-    public void complete()          { state.complete(this); }
-    public void fail(String reason) { state.fail(this, reason); }
-    public void cancel()            { state.cancel(this); }
-    public boolean canConfirm()     { return state.canConfirm(); }
+    public void complete(){
+        state.complete(this);
+    }
+    public void fail(String reason) {
+        state.fail(this, reason);
+    }
+    public void cancel() {
+        state.cancel(this);
+    }
+    public boolean canConfirm() {
+        return state.canConfirm();
+    }
 
-    void moveTo(PurchaseState next) {
+    public void moveTo(PurchaseState next) {
         this.state = next;
         purchase.changeStatus(next.status());
         purchaseRepository.save(purchase);
     }
 
-    void discountStock() {
+    public void discountStock() {
         Map<UUID, Product> products = new HashMap<>();
         for (PurchaseItem item : purchase.getItems()) {
             Product product = productRepository.findProductById(item.idProduct())
@@ -60,7 +69,7 @@ public class PurchaseContext {
         });
     }
 
-    void clearCart() {
+    public void clearCart() {
         Cart cart = cartRepository.findCartByUserId(purchase.getIdClient())
                 .orElseThrow(CartNotFoundException::new);
         cart.clearCart();

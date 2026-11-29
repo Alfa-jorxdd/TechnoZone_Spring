@@ -1,10 +1,9 @@
 package com.proyecto.ventas_online.infrastructure.adapter.in.controllers.api;
 
-import com.proyecto.ventas_online.application.ports.in.payment.PaymentInput;
+import com.proyecto.ventas_online.application.ports.out.payment.input.PaymentInput;
 import com.proyecto.ventas_online.infrastructure.dto.purchase.CheckoutResultResponse;
 import com.proyecto.ventas_online.infrastructure.dto.purchase.PurchaseResponse;
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
+import com.proyecto.ventas_online.infrastructure.dto.purchase.SaleResponse;
 import org.springframework.validation.annotation.Validated;
 
 import java.util.List;
@@ -17,4 +16,5 @@ public interface PurchaseApi {
     PurchaseResponse cancel(UUID idPurchase);
     PurchaseResponse findById(UUID idPurchase);
     List<PurchaseResponse> getHistory();
+    List<SaleResponse> findAll();
 }
