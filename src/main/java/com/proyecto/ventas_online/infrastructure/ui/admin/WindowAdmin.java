@@ -19,11 +19,11 @@ import javax.swing.UIManager;
 
 import com.proyecto.ventas_online.infrastructure.ui.admin.styles.WindowAdminStyle;
 import lombok.Getter;
+import lombok.Setter;
 
 @Getter
 public class WindowAdmin extends javax.swing.JFrame implements WindowUser {
-
-    private final Runnable onLogout;
+    private Runnable onLogout;
 
     private final DashboardPanel dashboardPanel;
     private final ProductoManagementPanel productoManagementPanel;
@@ -63,7 +63,7 @@ public class WindowAdmin extends javax.swing.JFrame implements WindowUser {
         this.categoryManagementPanel = new CategoryManagementPanel(categoryApi);
 
         this.setLocationRelativeTo(null);
-        showPanel(productoManagementPanel, "Productos");
+        showPanel(dashboardPanel, "Inicio");
 
     }
 
@@ -371,7 +371,7 @@ public class WindowAdmin extends javax.swing.JFrame implements WindowUser {
     }// </editor-fold>//GEN-END:initComponents
 
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
-        close();
+        System.exit(0);
     }//GEN-LAST:event_formWindowClosing
 
     private void btnProductsMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnProductsMouseClicked

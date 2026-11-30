@@ -2,9 +2,26 @@ spring:
   application:
     name: ventas_online
   profiles:
-    active: cart-in-memory
+    active: "postgres,redis"
   config:
     import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ventas_online
+    username: postgres
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+app:
+  session:
+    ttl: 30m
 login:
   users:
     - first-name: Anghelo

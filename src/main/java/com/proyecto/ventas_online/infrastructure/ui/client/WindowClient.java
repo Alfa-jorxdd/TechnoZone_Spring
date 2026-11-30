@@ -12,13 +12,13 @@ import java.awt.*;
 
 import com.proyecto.ventas_online.infrastructure.ui.client.styles.WindowClientStyle;
 import lombok.Getter;
+import lombok.Setter;
 
 import javax.swing.*;
 
 @Getter
 public class WindowClient extends javax.swing.JFrame implements WindowUser{
-    
-    private final Runnable onLogout;
+    private Runnable onLogout;
     private final ProductApi productApi;
     private final CategoryApi categoryApi;
     private final CartApi cartApi;
@@ -77,6 +77,7 @@ public class WindowClient extends javax.swing.JFrame implements WindowUser{
             onLogout.run();
         }
     }
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -312,7 +313,7 @@ public class WindowClient extends javax.swing.JFrame implements WindowUser{
     }// </editor-fold>//GEN-END:initComponents
 
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
-        close();
+        System.exit(0);
     }//GEN-LAST:event_formWindowClosing
 
     private void btnInicioMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnInicioMouseClicked

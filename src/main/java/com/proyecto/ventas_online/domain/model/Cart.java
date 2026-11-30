@@ -23,6 +23,16 @@ public class Cart {
         this.items = new ArrayList<>();
     }
 
+    private Cart(UUID idCart, UUID idClient, List<CartItem> items) {
+        this.idCart = idCart;
+        this.idClient = idClient;
+        this.items = new ArrayList<>(items);
+    }
+
+    public static Cart restore(UUID idCart, UUID idClient, List<CartItem> items) {
+        return new Cart(idCart, idClient, items);
+    }
+
     public void addProduct(UUID idProduct, int quantity, BigDecimal unitPrice){
         CartItem newItem = new CartItem(idProduct, quantity, unitPrice);
         this.items.add(newItem);

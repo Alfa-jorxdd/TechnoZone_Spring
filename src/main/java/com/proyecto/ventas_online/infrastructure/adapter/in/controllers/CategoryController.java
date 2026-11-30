@@ -6,7 +6,7 @@ import com.proyecto.ventas_online.infrastructure.adapter.in.controllers.api.Cate
 import com.proyecto.ventas_online.infrastructure.dto.category.CategoryResponse;
 import com.proyecto.ventas_online.infrastructure.dto.category.CreateCategoryRequest;
 import com.proyecto.ventas_online.infrastructure.dto.category.UpdateCategoryRequest;
-import com.proyecto.ventas_online.infrastructure.mappers.CategoryMapper;
+import com.proyecto.ventas_online.infrastructure.adapter.out.persistence.inmemory.mappers.CategoryMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.validation.annotation.Validated;

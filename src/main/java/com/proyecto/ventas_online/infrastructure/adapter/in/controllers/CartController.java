@@ -5,7 +5,7 @@ import com.proyecto.ventas_online.infrastructure.adapter.in.controllers.api.Cart
 import com.proyecto.ventas_online.infrastructure.dto.cart.AddProductToCartRequest;
 import com.proyecto.ventas_online.infrastructure.dto.cart.CartResponse;
 import com.proyecto.ventas_online.infrastructure.dto.cart.DecreaseProductRequest;
-import com.proyecto.ventas_online.infrastructure.mappers.CartMapper;
+import com.proyecto.ventas_online.infrastructure.adapter.out.persistence.inmemory.mappers.CartMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.validation.annotation.Validated;

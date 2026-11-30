@@ -7,22 +7,13 @@ import com.proyecto.ventas_online.application.ports.out.payment.PaymentGatewayPo
 import com.proyecto.ventas_online.application.service.*;
 import com.proyecto.ventas_online.application.service.payment.PaymentGatewayRegistry;
 import com.proyecto.ventas_online.application.service.payment.state.context.PurchaseContextFactory;
-import com.proyecto.ventas_online.domain.factory.DefaultCategoryFactory;
-import com.proyecto.ventas_online.domain.factory.DefaultProductsFactory;
-import com.proyecto.ventas_online.domain.factory.DefaultUserFactory;
-import com.proyecto.ventas_online.domain.model.Category;
-import com.proyecto.ventas_online.domain.model.Session;
 import com.proyecto.ventas_online.infrastructure.adapter.out.event.EventBus;
-import com.proyecto.ventas_online.infrastructure.adapter.out.session.InMemorySessionContext;
-import com.proyecto.ventas_online.infrastructure.mappers.ProductMapper;
-import org.springframework.boot.CommandLineRunner;
+import com.proyecto.ventas_online.infrastructure.adapter.out.session.inmemory.InMemorySessionContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 
 @Configuration
 public class ServiceConfiguration {
@@ -107,29 +98,9 @@ public class ServiceConfiguration {
         return new PaymentGatewayRegistry(gateways,confirms);
     }
 
+    @Profile("memory")
     @Bean
     public SessionContext sessionContext() {
         return InMemorySessionContext.getInstance();
-    }
-
-    @Bean
-    CommandLineRunner seedData(CategoryService categoryService,
-                               ProductService productService,
-                               UserService userService,
-                               ProductMapper productMapper,
-                               DefaultUserFactory defaultUserFactory) {
-        return args -> {
-            Map<String, UUID> categories = new HashMap<>();
-            for (Category c : DefaultCategoryFactory.createDefaults()) {
-                Category saved = categoryService.createCategory(c);
-                categories.put(saved.getName(), saved.getId());
-            }
-
-            DefaultProductsFactory.createDefaults(categories)
-                    .forEach(productService::createProduct);
-
-            defaultUserFactory.createDefaultUsers().stream()
-                    .map(productMapper::toCommand).forEach(userService::createUser);
-        };
     }
 }

@@ -6,7 +6,7 @@ import com.proyecto.ventas_online.infrastructure.adapter.in.controllers.api.Prod
 import com.proyecto.ventas_online.infrastructure.dto.product.CreateProductRequest;
 import com.proyecto.ventas_online.infrastructure.dto.product.ProductResponse;
 import com.proyecto.ventas_online.infrastructure.dto.product.UpdateProductRequest;
-import com.proyecto.ventas_online.infrastructure.mappers.ProductMapper;
+import com.proyecto.ventas_online.infrastructure.adapter.out.persistence.inmemory.mappers.ProductMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.validation.annotation.Validated;

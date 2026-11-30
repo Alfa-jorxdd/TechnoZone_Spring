@@ -20,6 +20,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
@@ -35,7 +36,7 @@ import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 
 @Getter
-public class UserManagementPanel extends javax.swing.JPanel implements Refreshable{
+public class UserManagementPanel extends javax.swing.JPanel implements Refreshable {
 
     private final UserApi userApi;
     private final AuthApi authApi;
@@ -86,7 +87,7 @@ public class UserManagementPanel extends javax.swing.JPanel implements Refreshab
             }
         });
     }
-    
+
     @Override
     public void refresh() {
         loadData();
@@ -506,7 +507,10 @@ public class UserManagementPanel extends javax.swing.JPanel implements Refreshab
 
 // Los datos del formulario ya están en la tabla, así que no hace falta pedirlos al backend
     private void startEditing(UUID id) {
-        boxRole.setEnabled(id != authApi.getCurrentSession().userId());
+        UUID currentUserId = authApi.getCurrentSession().userId();
+        boolean editingHimself = Objects.equals(id, currentUserId);
+
+        boxRole.setEnabled(!editingHimself);
 
         allUsers.stream()
                 .filter(u -> u.id().equals(id))

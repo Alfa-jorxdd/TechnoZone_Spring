@@ -13,7 +13,7 @@ import com.proyecto.ventas_online.infrastructure.dto.auth.RegisterRequest;
 import com.proyecto.ventas_online.infrastructure.dto.auth.SessionResponse;
 import com.proyecto.ventas_online.infrastructure.dto.user.CreateUserCommand;
 import com.proyecto.ventas_online.infrastructure.dto.user.UserResponse;
-import com.proyecto.ventas_online.infrastructure.mappers.UserMapper;
+import com.proyecto.ventas_online.infrastructure.adapter.out.persistence.inmemory.mappers.UserMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.validation.annotation.Validated;

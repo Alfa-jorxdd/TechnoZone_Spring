@@ -4,7 +4,7 @@ import com.proyecto.ventas_online.application.ports.in.user.*;
 import com.proyecto.ventas_online.domain.model.User;
 import com.proyecto.ventas_online.infrastructure.adapter.in.controllers.api.UserApi;
 import com.proyecto.ventas_online.infrastructure.dto.user.*;
-import com.proyecto.ventas_online.infrastructure.mappers.UserMapper;
+import com.proyecto.ventas_online.infrastructure.adapter.out.persistence.inmemory.mappers.UserMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.validation.annotation.Validated;

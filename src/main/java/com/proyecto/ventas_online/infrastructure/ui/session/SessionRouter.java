@@ -18,6 +18,11 @@ public class SessionRouter {
     private final AuthApi authApi;
 
     public void startAppSession(){
+        System.out.println("Implementación: "
+                + sessionContext.getClass().getName());
+
+        System.out.println("Hay una sesión logeada? "
+                + sessionContext.isLoggedIn());
         if (sessionContext.isLoggedIn()){
             routeToDashboard();
         } else {
@@ -25,7 +30,7 @@ public class SessionRouter {
         }
     }
 
-    public void routeToLogin(){
+    private void routeToLogin(){
         ctx.getBean(LoginFrame.class).setVisible(true);
     }
 
@@ -37,5 +42,7 @@ public class SessionRouter {
             ctx.getBean(LoginFrame.class).setVisible(true);
             authApi.logout();
         });
+
+        System.out.println("Role actual :" + roleCurrentUser);
     }
 }
