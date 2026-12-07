@@ -6,7 +6,8 @@ import com.proyecto.ventas_online.domain.event.ProductDeletedEvent;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
-public class CartProductDeletedListener implements DomainEventListener<ProductDeletedEvent> {
+public class CartProductDeletedListener
+        implements DomainEventListener<ProductDeletedEvent> {
 
     private final CartRepositoryPort cartRepository;
 

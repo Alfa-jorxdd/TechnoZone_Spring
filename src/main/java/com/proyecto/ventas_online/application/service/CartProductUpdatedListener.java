@@ -8,7 +8,8 @@ import com.proyecto.ventas_online.domain.model.CartItem;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
-public class CartProductUpdatedListener implements DomainEventListener<ProductUpdatePriceEvent> {
+public class CartProductUpdatedListener
+        implements DomainEventListener<ProductUpdatePriceEvent> {
 
     private final CartRepositoryPort cartRepository;
 

@@ -8,8 +8,7 @@ import java.math.BigDecimal;
 public record CreditCartRequest(
         String bankAccount,
         String dni,
-        BigDecimal amount
-) implements PaymentRequest {
+        BigDecimal amount) implements PaymentRequest {
     @Override
     public BigDecimal amount() {
         return amount;

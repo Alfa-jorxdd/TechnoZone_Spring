@@ -1,5 +1,6 @@
 package com.proyecto.ventas_online.infrastructure.ui.auth;
 
+import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.proyecto.ventas_online.domain.exception.DomainException;
 import com.proyecto.ventas_online.infrastructure.adapter.in.controllers.api.AuthApi;
 import com.proyecto.ventas_online.infrastructure.adapter.in.controllers.api.CategoryApi;
@@ -8,6 +9,8 @@ import com.proyecto.ventas_online.infrastructure.dto.user.UserResponse;
 import com.proyecto.ventas_online.infrastructure.ui.factory.provider.WindowFactoryProvider;
 import com.proyecto.ventas_online.infrastructure.ui.session.SessionRouter;
 import jakarta.validation.ConstraintViolationException;
+
+import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import javax.swing.*;
@@ -50,6 +53,14 @@ public class LoginFrame extends javax.swing.JFrame {
             }
             
         });
+
+        ImageIcon iconoOriginal = new ImageIcon(getClass().getResource("/image_logo/logo_technozone_ahora_si.png"));
+
+// 2. Escalar la imagen a 100x100 píxeles con suavizado (SCALE_SMOOTH)
+        Image imagenEscalada = iconoOriginal.getImage().getScaledInstance(300, 410, Image.SCALE_SMOOTH);
+
+// 3. Asignar el nuevo ImageIcon al JLabel
+        labelLogo.setIcon(new ImageIcon(imagenEscalada));
     }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -67,7 +78,7 @@ public class LoginFrame extends javax.swing.JFrame {
         jSeparator1 = new javax.swing.JSeparator();
         jLabel4 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
-        jLabel6 = new javax.swing.JLabel();
+        labelLogo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
@@ -146,18 +157,17 @@ public class LoginFrame extends javax.swing.JFrame {
                 .addGap(26, 26, 26))
         );
 
-        jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel6.setText("image");
+        labelLogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
+            .addComponent(labelLogo, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(labelLogo, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -213,10 +223,10 @@ public class LoginFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JLabel labelLogo;
     private javax.swing.JButton loginButton;
     private javax.swing.JPasswordField passwordField;
     private javax.swing.JLabel registerButtonLabel;

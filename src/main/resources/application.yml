@@ -2,7 +2,7 @@ spring:
   application:
     name: ventas_online
   profiles:
-    active: "postgres,redis"
+    active: "postgres,redis" 
   config:
     import: optional:file:.env[.properties]
   datasource:

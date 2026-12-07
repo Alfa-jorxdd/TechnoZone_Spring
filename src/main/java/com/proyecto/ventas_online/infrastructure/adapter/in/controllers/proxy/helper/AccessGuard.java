@@ -16,7 +16,9 @@ public class AccessGuard {
     private final GetSessionUseCase getSessionUseCase;
 
     public void requireAdmin() {
-        Session session = getSessionUseCase.getCurrentSession();   // lanza NoActiveSessionException si no hay sesión
+        Session session = getSessionUseCase.getCurrentSession();
+        System.out.println("Role: " + session.role());
+        System.out.println("ID: " + session.userId());
         if (session.role() != Role.ADMIN) {
             throw new UnauthorizedActionException();
         }

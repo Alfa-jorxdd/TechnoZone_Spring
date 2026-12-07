@@ -5,9 +5,7 @@ import com.proyecto.ventas_online.domain.exception.payment.InvalidPaymentInputEx
 import com.proyecto.ventas_online.domain.model.PaymentMethod;
 
 public record CreditCartInput(
-        String bankAccount,
-        String dni
-) implements PaymentInput {
+        String bankAccount, String dni) implements PaymentInput {
 
     public CreditCartInput {
         if (bankAccount == null || !bankAccount.matches("\\d{10}")) {

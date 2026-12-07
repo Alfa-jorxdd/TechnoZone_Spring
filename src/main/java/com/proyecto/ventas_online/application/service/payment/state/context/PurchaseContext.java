@@ -17,9 +17,9 @@ import java.util.Map;
 import java.util.UUID;
 
 public class PurchaseContext {
-
-    private final Purchase purchase;
     private PurchaseState state;
+    private final Purchase purchase;
+
     private final PurchaseRepositoryPort purchaseRepository;
     private final ProductRepositoryPort productRepository;
     private final CartRepositoryPort cartRepository;

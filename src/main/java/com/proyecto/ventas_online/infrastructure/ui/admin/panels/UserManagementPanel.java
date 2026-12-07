@@ -507,10 +507,10 @@ public class UserManagementPanel extends javax.swing.JPanel implements Refreshab
 
 // Los datos del formulario ya están en la tabla, así que no hace falta pedirlos al backend
     private void startEditing(UUID id) {
-        UUID currentUserId = authApi.getCurrentSession().userId();
+        /*UUID currentUserId = authApi.getCurrentSession().userId();
         boolean editingHimself = Objects.equals(id, currentUserId);
 
-        boxRole.setEnabled(!editingHimself);
+        boxRole.setEnabled(!editingHimself);*/
 
         allUsers.stream()
                 .filter(u -> u.id().equals(id))

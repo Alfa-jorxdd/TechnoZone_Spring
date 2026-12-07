@@ -11,7 +11,9 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 @Slf4j
 public class EventBus implements DomainEventPublisher {
-
+    //          Proucto -> Producto.class
+    //          actualizarProductos -> List<CarteUpdateProductListener, SJNAS>
+    //          eliminarProductos -> List<CarteDeletedProductListener>
     private final Map<Class<?>, List<DomainEventListener<?>>> listeners = new ConcurrentHashMap<>();
 
     public EventBus(List<DomainEventListener<?>> initial) {
@@ -31,11 +33,13 @@ public class EventBus implements DomainEventPublisher {
     @Override
     @SuppressWarnings("unchecked")
     public void publish(Object event) {
-        for (DomainEventListener<?> listener : listeners.getOrDefault(event.getClass(), List.of())) {
+        for (DomainEventListener<?> listener :
+                listeners.getOrDefault(event.getClass(), List.of())) {
             try {
                 ((DomainEventListener<Object>) listener).onEvent(event);
             } catch (RuntimeException e) {
-                log.error("Falló el listener {} con el evento {}", listener.getClass().getSimpleName(), event, e);
+                log.error("Falló el listener {} con el evento {}",
+                        listener.getClass().getSimpleName(), event, e);
             }
         }
     }
